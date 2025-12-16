@@ -4,6 +4,7 @@
  */
 package com.panda.selenium.guru99;
 
+import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -11,6 +12,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 public class Guru99Test {
 
@@ -21,12 +23,19 @@ public class Guru99Test {
      * Chạy 1 lần DUY NHẤT trước tất cả @Test
      */
     @BeforeAll
-    public static void setUpClass() {
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.get("https://demo.guru99.com/V1/index.php");
-    }
+public static void setUpClass() {
+    WebDriverManager.chromedriver().setup();
+
+    ChromeOptions options = new ChromeOptions();
+    options.addArguments("--headless=new");
+    options.addArguments("--no-sandbox");
+    options.addArguments("--disable-dev-shm-usage");
+    options.addArguments("--disable-gpu");
+    options.addArguments("--window-size=1920,1080");
+
+    driver = new ChromeDriver(options); // ✅ THAY DÒNG NÀY
+    driver.get("https://demo.guru99.com/V1/index.php");
+}
 
     /**
      * Test case: Login Guru99

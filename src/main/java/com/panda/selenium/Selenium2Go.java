@@ -28,9 +28,14 @@ public class Selenium2Go {
     //Selenium Manager sẽ tự tìm/tải đúng chromedriver phù hợp với Chrome của bạn.
     //Nếu không gọi driver.quit() thì Chrome sẽ giữ lại (và chương trình vẫn chạy).
     public static void openNormalChrome() throws InterruptedException {
-
+        
         // 1) Tạo ChromeOptions để cấu hình Chrome
         ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless=new");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--disable-gpu");
+        options.addArguments("--window-size=1920,1080");
 
         // --- CÁC OPTION GIẢM PHÁT HIỆN AUTOMATION ---
         // Tắt thông báo "Chrome is being controlled by automated test software"

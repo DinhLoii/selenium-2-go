@@ -22,6 +22,7 @@ public class Guru99Test {
      */
     @BeforeAll
     public static void setUpClass() {
+        WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.get("https://demo.guru99.com/V1/index.php");
